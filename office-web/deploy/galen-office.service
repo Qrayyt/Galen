@@ -1,0 +1,20 @@
+[Unit]
+Description=Galen internal office chat
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/galen-office
+EnvironmentFile=/etc/galen-office.env
+ExecStart=/usr/bin/node /opt/galen-office/server.mjs
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
